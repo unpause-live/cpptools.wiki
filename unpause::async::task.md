@@ -6,12 +6,41 @@ struct task : public detail::task_container
 Container that holds a task that can be executed asynchronously.  It is possible for tasks to return values,
 but for practical purposes generally you would use `task::after` to retrieve the result.
 
+
+**Member Functions**
+```
+task::task(R&& r, Args&&... args)
+```
+Constructor.
+
+```
+task::operator()
+task::run_v()
+```
+Run the task.
+
+**Types**
+```
+using after_type = typename detail::task_after<result_type>::function_type; // function<void(R&)>
+```
+
+**Member Variables**
+```
+std::function<result_type (Args...)> func; // holds the function
+std::tuple<Args...> args; // stores arguments
+after_type after; // Run after the execution of the task, result is passed as the R parameter
+```
+**Utility Methods**
 ```
 template<class R, class... Args>
 inline task<R,Args...> make_task(R&& r, Args&&... args)
 ```
-Construct and return a task based on a lambda or other function type. For example:
+Construct and return a task based on a lambda or other function type.
 
+
+***
+
+#### Example
 ```
 int val = 10;
 auto t = make_task([](int& val) { std::cout << "val is " << val << std::endl; }, val);
@@ -22,9 +51,7 @@ Result:
 val is 10
 ```
 
-`std::function<void(R)> after;`
-
-Is run after execution of the task and takes the result of the task as the parameter.  For example:
+`task::after` is run after execution of the task and takes the result of the task as the parameter.  For example:
 
 ```
 int val = 10;
