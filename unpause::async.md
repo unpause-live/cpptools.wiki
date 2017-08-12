@@ -14,7 +14,7 @@ Construct and return a task based on a lambda or other function type. For exampl
 
 ```
 int val = 10;
-auto t = make_task([](int& val) { std::cout << "val is " << val << std::endl; });
+auto t = make_task([](int& val) { std::cout << "val is " << val << std::endl; }, val);
 t();
 ```
 Result:
@@ -28,7 +28,7 @@ Is run after execution of the task and takes the result of the task as the param
 
 ```
 int val = 10;
-auto t = make_task([](int& val) { return val * 2; });
+auto t = make_task([](int& val) { return val * 2; }, val);
 t.after = [](int val) { std::cout << "val is " << val << std::endl; };
 t();
 ```
