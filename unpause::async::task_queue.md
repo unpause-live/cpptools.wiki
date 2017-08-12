@@ -26,7 +26,8 @@ void add(R&& r, Args&&... a) ;
 bool next() ;
 // returns true if there are tasks in the queue and false if not.
 bool has_next() ;
-// return the next dispatch time for the next task or std::chrono::time_point::min if none
+// return the next dispatch time for the next task 
+// or std::chrono::time_point::min if none
 std::chrono::steady_clock::time_point next_dispatch_time() ;
 // Get the next task and pop it off the queue
 std::unique_ptr<detail::task_container> next_pop() ;
