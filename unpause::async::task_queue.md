@@ -44,6 +44,8 @@ std::mutex task_mutex;
 std::atomic<bool> complete;
 ```
 
+***
+
 **Example**
 ```cpp
 async::task_queue queue;
