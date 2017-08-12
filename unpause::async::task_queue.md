@@ -2,7 +2,7 @@
 
 A simple queue that stores tasks to be run in order.
 
-** Member Functions **
+**Member Functions**
 ```
 task_queue()
 ```
@@ -26,13 +26,13 @@ std::chrono::steady_clock::time_point next_dispatch_time() // return the next di
 std::unique_ptr<detail::task_container> next_pop() // Get the next task and pop it off the queue
 void sort(std::function<bool(const detail::task_container& lhs, const detail::task_container& rhs)> predicate) // sort the queue with a predicate
 ```
-** Member variables **
+**Member variables**
 ```
 std::mutex task_mutex // used to protect the underlying std::deque 
 std::atomic<bool> complete // marks the queue as complete and no more tasks will run.
 ```
 
-** Example **
+**Example**
 ```
 async::task_queue queue;
 int val = 0;
