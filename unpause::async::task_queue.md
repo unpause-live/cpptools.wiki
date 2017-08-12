@@ -3,11 +3,12 @@
 A simple queue that stores tasks to be run in order.
 
 **Member Functions**
+Ctor & Dtor
 ```cpp
 task_queue()
+~task_queue()
 ```
-Constructor.
-
+Add a task to the queue
 ```cpp
 // add a constructed task
 template<class R, class... Args>
@@ -20,7 +21,7 @@ void add(std::unique_ptr<detail::task_container>&& task) ;
 template<class R, class... Args>
 void add(R&& r, Args&&... a) ;
 ```
-
+Running tasks and manipulating the queue
 ```cpp
 // Run the next task and return true, or if there are no more tasks return false.
 bool next() ;
