@@ -31,7 +31,8 @@ std::chrono::steady_clock::time_point next_dispatch_time() ;
 // Get the next task and pop it off the queue
 std::unique_ptr<detail::task_container> next_pop() ;
 // sort the queue with a predicate
-void sort(std::function<bool(const detail::task_container& lhs, const detail::task_container& rhs)> predicate) ;
+void sort(std::function<bool(const detail::task_container& lhs, 
+                             const detail::task_container& rhs)> predicate) ;
 ```
 **Member variables**
 ```cpp
