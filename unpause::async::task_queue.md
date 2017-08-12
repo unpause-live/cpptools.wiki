@@ -5,8 +5,8 @@ A simple queue that stores tasks to be run in order.
 **Member Functions**
 Ctor & Dtor
 ```cpp
-task_queue()
-~task_queue()
+task_queue();
+~task_queue();
 ```
 Add a task to the queue
 ```cpp
