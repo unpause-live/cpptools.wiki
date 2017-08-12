@@ -20,7 +20,8 @@ task::run_v();
 
 **Types**
 ```cpp
-using after_type = typename detail::task_after<result_type>::function_type; // function<void(R&)>
+// function<void(R&)>
+using after_type = typename detail::task_after<result_type>::function_type; 
 ```
 
 **Member Variables**
